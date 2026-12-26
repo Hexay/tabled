@@ -79,14 +79,14 @@ where
                     continue;
                 }
 
-                if is_row_span_cell {
-                    repeat_is_set = false;
-                    last_is_row_span = true;
-                    continue;
-                }
+                if is_row_span_cell || !is_cell_visible {
+                    if repeat_length > 1 {
+                        cfg.set_row_span((row + 1, column).into(), repeat_length);
+                    }
 
-                if !is_cell_visible {
+                    repeat_length = 0;
                     repeat_is_set = false;
+                    last_is_row_span = is_row_span_cell;
                     continue;
                 }
 
@@ -167,14 +167,14 @@ where
                     continue;
                 }
 
-                if is_col_span_cell {
-                    repeat_is_set = false;
-                    last_is_col_span = true;
-                    continue;
-                }
+                if is_col_span_cell || !is_cell_visible {
+                    if repeat_length > 1 {
+                        cfg.set_column_span((row, column + 1).into(), repeat_length);
+                    }
 
-                if !is_cell_visible {
+                    repeat_length = 0;
                     repeat_is_set = false;
+                    last_is_col_span = is_col_span_cell;
                     continue;
                 }
 

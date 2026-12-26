@@ -1,7 +1,13 @@
 #![cfg(feature = "std")]
 #![cfg(feature = "assert")]
 
-use tabled::{assert::test_table, settings::merge::Merge, Table};
+use std::iter::FromIterator;
+
+use tabled::{
+    assert::test_table,
+    settings::{merge::Merge, span::Span, Modify, Panel},
+    Table,
+};
 
 test_table!(
     merge_horizontal,
@@ -191,5 +197,35 @@ test_table!(
     "| 0     | 1 |"
     "+---+---+---+"
     "| 2 | 0     |"
+    "+---+---+---+"
+);
+
+test_table!(
+    merge_vertical_below_panel,
+    Table::from_iter([["a", "1"], ["a", "2"], ["b", "3"]])
+        .with(Panel::header("title"))
+        .with(Merge::vertical()),
+    "+---+---+"
+    "| title |"
+    "+---+---+"
+    "| a | 1 |"
+    "+   +---+"
+    "|   | 2 |"
+    "+---+---+"
+    "| b | 3 |"
+    "+---+---+"
+);
+
+test_table!(
+    merge_horizontal_next_to_row_span,
+    Table::from_iter([["a", "1", "1"], ["b", "2", "3"], ["c", "4", "4"]])
+        .with(Modify::new((0, 0)).with(Span::row(2)))
+        .with(Merge::horizontal()),
+    "+---+---+---+"
+    "| a | 1     |"
+    "+   +---+---+"
+    "|   | 2 | 3 |"
+    "+---+---+---+"
+    "| c | 4     |"
     "+---+---+---+"
 );
