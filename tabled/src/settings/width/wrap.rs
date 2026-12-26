@@ -358,9 +358,7 @@ fn wrap_text_basic(text: &str, width: usize, line_prefix: &str, line_suffix: &st
             line_width += count_unknowns;
         }
 
-        if line_width > 0 {
-            let _ = write!(&mut buf, "{}", style.end());
-        }
+        let _ = write!(&mut buf, "{}", style.end());
     }
 
     if line_width > 0 {

@@ -2595,3 +2595,17 @@ mod derived {
         )
     }
 }
+
+#[cfg(feature = "ansi")]
+#[test]
+fn wrap_color_ends_after_newline() {
+    let table = Matrix::iter([["\u{1b}[31mlong red\n\u{1b}[0mplain"]])
+        .with(Style::empty())
+        .with(Width::wrap(7))
+        .to_string();
+
+    assert_eq!(
+        table,
+        "   0   \n \u{1b}[31mlong \u{1b}[39m \n \u{1b}[31mred\u{1b}[39m   \n \u{1b}[31m\u{1b}[39mplain "
+    );
+}
